@@ -1,0 +1,244 @@
+.signup-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #b24d8a, #d88cb6);
+  font-family: "Poppins", sans-serif;
+}
+.signin-card{
+  width: 450px;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+.signup-card {
+  width: 850px;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  margin: 20px 0px;
+}
+
+.signup-card h2 {
+  text-align: center;
+  color: #b24d8a;
+  margin-bottom: 5px;
+}
+
+.signup-card p {
+  text-align: center;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.profile-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.signup-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #b24d8a, #d88cb6);
+  color: white;
+  font-size: 32px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.signup-input {
+  margin-bottom: 15px;
+}
+
+.signup-input label {
+  display: block;
+  margin-bottom: 5px;
+  color: #b24d8a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.signup-input input,
+.signup-input textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d88cb6;
+  border-radius: 8px;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.signup-input input:focus,
+.signup-input textarea:focus {
+  border-color: #b24d8a;
+}
+.bio-count{
+  display: flex;
+  justify-content: right;
+  color: #777;
+  font-size: 14px;
+}
+.error-text{
+  font-size: 12px;
+  color: red;
+}
+.signup-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #b24d8a, #d88cb6);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+}
+.alreadySignIn {
+  color: #b24d8a;
+}
+
+
+@media (max-width: 992px) {
+  .signup-container {
+    padding: 20px;
+  }
+
+  .signup-card {
+    width: 90%;
+    max-width: 450px;
+    padding: 25px;
+  }
+
+  .signin-card {
+    width: 450px;
+    max-width: 100%;
+    padding: 25px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .signup-container {
+    padding: 15px;
+    /* align-items: flex-start; */
+  }
+
+  .signup-card{
+    width: 100%;
+    max-width: 450px;
+  }
+  .signin-card {
+    width: 100%;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+  }
+
+  .signup-card h2 {
+    font-size: 22px;
+  }
+
+  .signup-card p {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+  .signup-avatar {
+    width: 75px;
+    height: 75px;
+    font-size: 27px;
+  }
+
+  .profile-upload {
+    margin-bottom: 15px;
+  }
+
+  .signup-input {
+    margin-bottom: 12px;
+  }
+
+  .signup-input label {
+    font-size: 13px;
+  }
+
+  .signup-input input,
+  .signup-input textarea {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .bio-count {
+    font-size: 12px;
+  }
+
+  .error-text {
+    font-size: 11px;
+  }
+
+  .signup-btn {
+    padding: 11px;
+    font-size: 14px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .signup-container {
+    padding: 10px;
+  }
+
+  .signin-card {
+    width: 100%;
+    padding: 18px 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+  }
+
+  .signup-card h2 {
+    font-size: 20px;
+  }
+
+  .signup-card p {
+    font-size: 12px;
+  }
+
+  .signup-avatar {
+    width: 65px;
+    height: 65px;
+    font-size: 23px;
+  }
+
+  .signup-input {
+    margin-bottom: 10px;
+  }
+
+  .signup-input label {
+    font-size: 12px;
+  }
+
+  .signup-input input,
+  .signup-input textarea {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .signup-btn {
+    padding: 10px;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  .alreadySignIn {
+    font-size: 13px;
+  }
+}
