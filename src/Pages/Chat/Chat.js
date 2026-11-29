@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import "./Chat.css";
 import Offcanvas from "react-bootstrap/Offcanvas";
 import { MdOutlinePersonAddAlt } from "react-icons/md";
 import { data, Link, useNavigate } from "react-router-dom";
@@ -10,6 +9,8 @@ import * as yup from "yup";
 import { io } from "socket.io-client";
 import { useRef } from "react";
 import { RxHamburgerMenu } from "react-icons/rx";
+import { Sidebar } from "../../Components/Sidebar/Sidebar";
+import { Navbar } from "../../Components/Navbar/Navbar";
 
 let validationSchema = yup.object({
   name: yup.string().required("Full name is required"),
@@ -18,135 +19,14 @@ let validationSchema = yup.object({
 });
 
 export function Chat() {
-  const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const [showMobileSidebar, setShowMobileSidebar] = useState(false);
 
-  const handleClose = () => setShow(false);
-  const handleShow = () => {
-    setShow(true);
-    FetchAllUsersList();
-  };
-
-  // const [profileData, setProfileData] = useState([]);
-  async function FetchProfileData() {
-    try {
-      setLoading(true);
-      const response = await axiosInstance.get("/user/profile");
-      if (response.data.status === "success" || response.status === 200) {
-        const data = response.data.data;
-        formik.setValues({
-          name: data.name || "",
-          email: data.email || "",
-          bio: data.bio || "",
-        });
-      }
-    } catch (error) {
-      toast.error(
-        error.response.data.message || "Failed to fetch profile data",
-      );
-      console.log(
-        error.response.data.message || "Failed to fetch profile data",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
-  // profile off canvas
-  const [profileshow, setProfileShow] = useState(false);
-
-  const handleProfileClose = () => setProfileShow(false);
-  const handleProfileShow = () => {
-    setProfileShow(true);
-    FetchProfileData();
-  };
-
-  const formik = useFormik({
-    initialValues: {
-      name: "",
-      email: "",
-      bio: "",
-    },
-    validationSchema,
-    onSubmit: async (values) => {
-      try {
-        setLoading(true);
-        const response = await axiosInstance.put("/user/profile", values);
-        if (response.data.status === "success" || response.status === 200) {
-          toast.success(
-            response.data.message || "Profile updated successfully",
-          );
-          FetchProfileData();
-        }
-      } catch (error) {
-        toast.error(error.response.data.message || "Failed to update profile");
-        console.log(error.response.data.message || "Failed to update profile");
-      } finally {
-        setLoading(false);
-      }
-    },
-  });
-
-  const [allUsersList, setAllUsersList] = useState([]);
-  const [allUsersSearch, setAllUsersSearch] = useState("");
-  async function FetchAllUsersList() {
-    try {
-      setLoading(true);
-      const response = await axiosInstance.get("/user/all");
-      if (response.data.status === "success" || response.status === 200) {
-        setAllUsersList(response.data.data);
-      }
-    } catch (error) {
-      toast.error(error.response.data.message || "Failed to fetch users list");
-      console.log(error.response.data.message || "Failed to fetch users list");
-    } finally {
-      setLoading(false);
-    }
-  }
-  const filteredAllUsersList = allUsersList.filter((user) => {
-    const search = allUsersSearch.toLowerCase();
-    return (user.name || "").toLowerCase().includes(search);
-  });
-
-  const [previousChatUsers, setPreviousChatUsers] = useState([]);
-  const [previousChatSearch, setPreviousChatSearch] = useState("");
-
-  async function FetchPreviousChatUsers() {
-    try {
-      setLoading(true);
-      const response = await axiosInstance.get("/chat/existing-users-list");
-      if (response.data.status === "success" || response.status === 200) {
-        setPreviousChatUsers(response.data.data);
-        const users = response.data.data;
-        return users; // return the list for conversation_create event
-      }
-    } catch (error) {
-      toast.error(
-        error.response.data.message || "Failed to fetch existing chat users",
-      );
-      console.log(
-        error.response.data.message || "Failed to fetch existing chat users",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
-  const filteredPreviousChatList = previousChatUsers.filter((user) => {
-    const search = previousChatSearch.toLowerCase();
-    return (user.name || "").toLowerCase().includes(search);
-  });
-  useEffect(() => {
-    FetchPreviousChatUsers();
-  }, []);
-
-  function handleLogout() {
-    localStorage.clear();
-    navigate("/");
-  }
-
   const [selectedUser, setSelectedUser] = useState(null);
   const [messageHistory, setMessageHistory] = useState([]);
+  const [refreshSidebar, setRefreshSidebar] = useState(0);
+
   async function FetchMessageHistory(userId) {
     try {
       setLoading(true);
@@ -154,8 +34,10 @@ export function Chat() {
         `/chat/get-messages-history/${userId}`,
       );
       if (response.data.status === "success" || response.status === 200) {
-        setMessageHistory(response.data.data);
-        FetchPreviousChatUsers();
+        setMessageHistory(response.data?.data || []);
+        // FetchPreviousChatUsers();
+        // Sidebar to refresh instead of FetchPreviousChatusers();
+        setRefreshSidebar((prev) => prev + 1);
       }
     } catch (error) {
       toast.error(
@@ -169,12 +51,14 @@ export function Chat() {
     }
   }
   const [sendMessageText, setSendMessageText] = useState("");
+  console.log("selected user", selectedUser);
   const loggedInUserId = localStorage.getItem("user_id");
-  async function sendMessage(receiverId) {
+  async function sendMessage(conversationId, type, receiverId) {
     try {
       const payload = {
-        // conversation_id: conversationId,
-        receiver_id: receiverId,
+        conversation_id: conversationId || null,
+        type: type || "private", // handle new chat as private
+        receiver_id: receiverId || null, // required only for new private chat,
         message: sendMessageText,
       };
       const response = await axiosInstance.post("/chat/send-message", payload);
@@ -189,11 +73,12 @@ export function Chat() {
         //   },
         // ]);
         // FetchMessageHistory(receiverId);
-        const newMessage = response.data.data;
+        const newMessage = response.data.data.new_message;
 
         setMessageHistory((prev) => [...prev, newMessage]);
         setSendMessageText("");
-        FetchPreviousChatUsers();
+        // FetchPreviousChatUsers();
+        setRefreshSidebar((prev) => prev + 1);
       }
     } catch (error) {
       toast.error(error.response.data.message || "Failed to send message");
@@ -257,12 +142,29 @@ export function Chat() {
     socket.on("new_message", async (data) => {
       console.log("Socket Data:", data);
       console.log("Selected User:", selectedUser);
-      if (data.conversation_id === selectedUser?.conversation_id) {
-        // setMessageHistory((prev) => [...prev, data]);
-        await FetchMessageHistory(selectedUser?.user_id); //calling this to get messages instead of taking form socket data. the moment we call this api backend set is_read:true
+      // if (data.conversation_id === selectedUser?.conversation_id) {
+      //   // setMessageHistory((prev) => [...prev, data]);
+      //   await FetchMessageHistory(selectedUser?.conversation_id); //calling this to get messages instead of taking form socket data. the moment we call this api backend set is_read:true
+      // }
+
+      // await FetchPreviousChatUsers();
+      // await setRefreshSidebar((prev) => prev + 1);
+
+      // New conversation
+      if (!selectedUser?.conversation_id) {
+        setSelectedUser((prev) => ({
+          ...prev,
+          conversation_id: data.conversation_id,
+        }));
+
+        await FetchMessageHistory(data.conversation_id);
       }
 
-      await FetchPreviousChatUsers();
+      // Existing conversation
+      else if (data.conversation_id === selectedUser.conversation_id) {
+        await FetchMessageHistory(selectedUser.conversation_id);
+      }
+      setRefreshSidebar((prev) => prev + 1);
     });
     socket.on("messages_read", (data) => {
       console.log("messages_read Socket Data:", data);
@@ -271,7 +173,7 @@ export function Chat() {
         setMessageHistory((prev) =>
           prev.map((message) => ({
             ...message,
-            is_read: true, // temportarily updating UI
+            is_read: true, // temportarily updating UI for blue ticks
           })),
         );
       }
@@ -323,97 +225,28 @@ export function Chat() {
       <Toaster />
       <div className="chat-container">
         {/* Sidebar */}
-        <div
-          className={`sidebar ${
-            selectedUser && !showMobileSidebar ? "mobile-hide-sidebar" : ""
-          } ${showMobileSidebar ? "mobile-show-sidebar" : ""}`}
-        >
-          {" "}
-          <h2 className="logo">ChatZone</h2>
-          <input
-            type="text"
-            placeholder="Search"
-            className="search-input"
-            value={previousChatSearch}
-            onChange={(e) => setPreviousChatSearch(e.target.value)}
-          />
-          <div className="user-list">
-            {filteredPreviousChatList.map((user) => (
-              <div
-                key={user.id}
-                className={`user ${selectedUser?.user_id === user.user_id ? "active-user" : ""}`}
-                onClick={() => {
-                  setSelectedUser(user);
-                  FetchMessageHistory(user.user_id);
-                  setShowMobileSidebar(false);
-                }}
-              >
-                {/* Avatar */}
-                <div className="avatar">
-                  {user.name?.charAt(0).toUpperCase()}
-                </div>
+        <Sidebar
+          selectedUser={selectedUser}
+          setSelectedUser={setSelectedUser}
+          FetchMessageHistory={FetchMessageHistory}
+          setShowMobileSidebar={setShowMobileSidebar}
+          showMobileSidebar={showMobileSidebar}
+          refreshSidebar={refreshSidebar}
+          setMessageHistory={setMessageHistory}
+        />
 
-                {/* User info */}
-                <div className="user-info">
-                  <div className="user-name">{user.name}</div>
-
-                  {/* Last message */}
-                  <div className="last-message">
-                    {user.last_message || "No messages yet"}
-                  </div>
-                </div>
-
-                {/* Unread count */}
-                {user.unread_count > 0 && (
-                  <div className="unread-count">{user.unread_count}</div>
-                )}
-              </div>
-            ))}
-          </div>
-          {/* <div className="user-list">
-            {filteredPreviousChatList.map((user) => (
-              <div
-                key={user.id}
-                className={`user ${selectedUser?.user_id === user.user_id ? "active-user" : ""}`}
-                onClick={() => {
-                  setSelectedUser(user);
-                  FetchMessageHistory(user.user_id);
-                }}
-              >
-                <div className="avatar">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
-
-                <span>{user.name}</span>
-                
-              </div>
-            ))}
-          </div> */}
-          <div className="add-icon" onClick={handleShow}>
-            <MdOutlinePersonAddAlt />
-          </div>
-        </div>
-
-        {/* Chat Section */}
         <div
           className={`chat-section ${selectedUser ? "mobile-show-chat" : ""}`}
         >
-          <div className="chat-header">
-            <div className="d-flex align-items-baseline gap-2">
-              <span
-                className="fs-4 mobile_hamburger"
-                onClick={() => setShowMobileSidebar(true)}
-              >
-                <RxHamburgerMenu />
-              </span>
-              <h3>{selectedUser ? selectedUser.name : ""}</h3>
-            </div>
-
-            <div className="d-flex gap-2">
-              <button onClick={handleLogout}>Logout</button>
-              <button onClick={handleProfileShow}>My Profile</button>
-            </div>
-          </div>
+          {/* Navbar  */}
+          <Navbar
+            selectedUser={selectedUser}
+            setShowMobileSidebar={setShowMobileSidebar}
+            validationSchema={validationSchema}
+            setRefreshSidebar={setRefreshSidebar}
+            setSelectedUser={setSelectedUser}
+          />
+          {/* Chat Section */}
           {selectedUser ? (
             <>
               <div className="messages">
@@ -492,13 +325,23 @@ export function Chat() {
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
-                      sendMessage(selectedUser.user_id);
+                      sendMessage(
+                        selectedUser.conversation_id,
+                        selectedUser.type,
+                        selectedUser.id,
+                      );
                     }
                   }}
                 />
                 <button
                   className="send-btn"
-                  onClick={() => sendMessage(selectedUser.user_id)}
+                  onClick={() =>
+                    sendMessage(
+                      selectedUser.conversation_id,
+                      selectedUser.type,
+                      selectedUser.id,
+                    )
+                  }
                 >
                   Send
                 </button>
@@ -510,135 +353,6 @@ export function Chat() {
             </div>
           )}
         </div>
-      </div>
-      {/* add user  */}
-      <div>
-        <Offcanvas show={show} onHide={handleClose} className="addOffCanvas">
-          {/* <Offcanvas.Header closeButton>
-            <Offcanvas.Title>Offcanvas</Offcanvas.Title>
-          </Offcanvas.Header> */}
-          <Offcanvas.Body>
-            <div className="sidebar">
-              <div className="d-flex justify-content-between mb-4 newChat">
-                <span>New Chat</span>
-                <button onClick={handleClose}>Close</button>
-              </div>
-
-              <input
-                type="text"
-                placeholder="Search"
-                className="search-input"
-                value={allUsersSearch}
-                onChange={(e) => setAllUsersSearch(e.target.value)}
-              />
-
-              <div className="user-list">
-                {filteredAllUsersList.length > 0
-                  ? filteredAllUsersList.map((user) => (
-                      <div
-                        className="user"
-                        onClick={() => {
-                          // StartNewConversation(user.id);
-                          handleClose();
-                          setSelectedUser(user);
-                          FetchMessageHistory(user.user_id);
-                        }}
-                      >
-                        <div className="avatar">
-                          {user.name.charAt(0).toUpperCase()}
-                        </div>
-
-                        <span>{user.name}</span>
-                      </div>
-                    ))
-                  : "Loading..."}
-              </div>
-            </div>
-          </Offcanvas.Body>
-        </Offcanvas>
-      </div>
-      {/* my profile  */}
-      <div>
-        <Offcanvas
-          show={profileshow}
-          onHide={handleProfileClose}
-          placement="end"
-          className="profileOffCanvas"
-        >
-          <Offcanvas.Header closeButton>
-            {/* <Offcanvas.Title className="profile-title">My Profile</Offcanvas.Title> */}
-          </Offcanvas.Header>
-
-          <Offcanvas.Body>
-            {loading ? (
-              "Loading..."
-            ) : (
-              <form onSubmit={formik.handleSubmit}>
-                <div className="profile-avatar">
-                  <div className="avatar-circle">
-                    {formik.values.name.charAt(0)}
-                  </div>
-                </div>
-
-                <div className="profile-input">
-                  <label>
-                    Full Name <span className="text-danger">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Enter Name"
-                    name="name"
-                    value={formik.values.name}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                  />
-                  {formik.errors.name && formik.touched.name && (
-                    <div className="error-text">{formik.errors.name}</div>
-                  )}
-                </div>
-
-                <div className="profile-input">
-                  <label>
-                    Email <span className="text-danger">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="Enter Email"
-                    name="email"
-                    value={formik.values.email}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                  />
-                  {formik.errors.email && formik.touched.email && (
-                    <div className="error-text">{formik.errors.email}</div>
-                  )}
-                </div>
-
-                <div className="profile-input">
-                  <label>Bio</label>
-                  <textarea
-                    rows="3"
-                    placeholder="Write something about yourself..."
-                    name="bio"
-                    value={formik.values.bio}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                  />
-                  <div className="bio-count">
-                    {formik.values.bio.length}/500
-                  </div>
-                  {formik.errors.bio && formik.touched.bio && (
-                    <div className="error-text">{formik.errors.bio}</div>
-                  )}
-                </div>
-
-                <button className="save-btn" type="submit">
-                  Save Changes
-                </button>
-              </form>
-            )}
-          </Offcanvas.Body>
-        </Offcanvas>
       </div>
     </>
   );

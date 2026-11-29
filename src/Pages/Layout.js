@@ -40,6 +40,7 @@ const Layout = () => {
                   </>
                 ) : (
                   <>
+                  
                     <Route path="/" element={<Chat />} />
                     <Route path="*" element={<Chat />} />
                   </>

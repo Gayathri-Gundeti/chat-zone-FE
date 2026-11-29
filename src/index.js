@@ -5,6 +5,7 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import Main from './Main';
 import "../node_modules/bootstrap/dist/css/bootstrap.css";
+import "../src/assets/Styles.css";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

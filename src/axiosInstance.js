@@ -17,14 +17,25 @@ axiosInstance.interceptors.request.use(
   function (error) {
     // Do something with request error
     return Promise.reject(error);
-  }
+  },
 );
 
 axiosInstance.interceptors.response.use(
   function (response) {
     return response;
   },
+  // function (error) {
+  //   return Promise.reject(error);
+  // }
   function (error) {
+    if (
+      error.response?.status === 401 &&
+      error.response?.data?.message === "Invalid or expired token"
+    ) {
+      localStorage.removeItem("token");
+      window.location.href = "/";
+    }
+
     return Promise.reject(error);
-  }
+  },
 );

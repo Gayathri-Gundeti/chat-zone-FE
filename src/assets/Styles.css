@@ -147,13 +147,14 @@
 }
 
 .chat-header {
-  padding: 20px;
+  padding: 10px 20px;
   border-bottom: 1px solid #ddd;
   background: white;
   display: flex;
   justify-content: space-between;
+    align-items: center; 
 }
-.chat-header button {
+/* .chat-header button {
   background-color: white;
   border: 1px solid #b24d8a;
   border-radius: 5px;
@@ -161,6 +162,66 @@
   color: #b24d8a;
   font-size: 14px;
   font-weight: 500;
+    height: 42px;
+} */
+.chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chat-header-actions button {
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 0 16px;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+.profile-btn {
+  background: white;
+  border: 1px solid #ddd;
+  color: #555;
+}
+
+.profile-btn:hover {
+  background: #f8f8f8;
+  border-color: #bbb;
+}
+.create-group-btn {
+  background: #b24d8a;
+  border: 1px solid #b24d8a;
+  color: white;
+}
+
+.create-group-btn:hover {
+  background: #9f427b;
+  border-color: #9f427b;
+}
+.logout-btn {
+  background: transparent;
+  border: none !important;
+  color: #b24d8a;
+  padding: 0 8px !important;
+}
+
+.logout-btn:hover {
+  color: #963a72;
+}
+.groupinfo-text{
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
 }
 .messages {
   flex: 1;
@@ -187,13 +248,13 @@
   margin-top: 3px;
   align-self: flex-end;
 }
-.received{
+.received {
   background: #f3d7e7;
   color: #4a2a3a;
   align-self: flex-start;
 }
 
-.sent{
+.sent {
   /* background: #b24d8a; */
   background-color: #fff2f9;
   color: #4a2a3a;
@@ -365,6 +426,303 @@
 .mobile_hamburger {
   display: none;
 }
+.type-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  width: fit-content;
+  /* background: #f1f3f5; */
+  border-radius: 30px;
+  margin-bottom: 15px;
+}
+
+.type-tabs span {
+  padding: 6px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: #f2f2f2;
+  /* background-color: #f2f2f2; */
+  transition: all 0.2s ease;
+}
+
+.type-tabs span:hover {
+  color: #333;
+}
+
+.type-tabs span.active {
+  background: white;
+  color: #b24d8a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+/* create group modal  */
+.create-group-modal {
+  font-family: "Poppins", sans-serif;
+}
+.group-modal-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid #eeeeee;
+}
+.group-modal-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #222;
+}
+.group-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #000;
+}
+.group-name-input {
+  height: 42px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  font-size: 13px;
+  padding: 0 12px;
+  outline: none;
+  width: 100%;
+}
+.group-name-input::placeholder {
+  color: #aaa;
+}
+.group-name-input:focus {
+  border-color: #b24d8a;
+}
+.group-member-select {
+  font-size: 13px;
+}
+.group-select__control {
+  min-height: 42px !important;
+  border: 1px solid #dddddd !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.group-modal-footer {
+  padding: 14px 22px 18px;
+  border-top: 1px solid #eeeeee;
+}
+.group-cancel-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 8px 18px;
+  font-size: 13px;
+  color: #555;
+}
+.group-save-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 8px 20px;
+  font-size: 13px;
+  background-color: #b24d8a;
+}
+.group-save-btn:hover {
+  background-color: #dc5da9;
+}
+
+/* group info modal  */
+
+.group-info-body {
+  padding: 0;
+  background: #fff;
+}
+
+.group-info-container {
+  padding: 10px 20px 25px;
+}
+
+
+
+.group-profile-section {
+  text-align: center;
+  padding: 10px 0 25px;
+  border-bottom: 1px solid #eee;
+}
+
+.group-avatar {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 12px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #b24d8a;
+  color: white;
+
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.group-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+.group-created {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #888;
+}
+
+
+
+.group-members-section {
+  padding: 20px 0;
+}
+
+.group-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+}
+
+.member-count {
+  font-size: 12px;
+  color: #999;
+}
+
+
+.group-member {
+  display: flex;
+  align-items: center;
+
+  padding: 9px 4px;
+
+  border-radius: 8px;
+}
+
+.group-member:hover {
+  background: #fafafa;
+}
+
+.member-avatar {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f3d8e8;
+  color: #b24d8a;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  margin-right: 11px;
+}
+
+.member-details {
+  flex: 1;
+}
+
+.member-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.member-status {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #999;
+}
+
+.admin-badge {
+  font-size: 10px;
+  padding: 4px 8px;
+
+  border-radius: 12px;
+
+  background: #f5e5ef;
+  color: #b24d8a;
+
+  font-weight: 500;
+}
+
+
+.group-actions {
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.group-action-btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  padding: 11px 5px;
+
+  border: none;
+  background: transparent;
+
+  color: #b24d8a;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.group-action-btn:hover {
+  background: #fafafa;
+}
+
+.action-icon {
+  width: 32px;
+  font-size: 20px;
+}
+
+
+
+.leave-group-section {
+  margin-top: 15px;
+  padding-top: 15px;
+
+  border-top: 1px solid #eee;
+}
+
+.leave-group-btn {
+  width: 100%;
+
+  padding: 10px;
+
+  border: none;
+  background: transparent;
+
+  color: #dc3545;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.leave-group-btn:hover {
+  background: #fff5f5;
+  border-radius: 7px;
+}
 @media (max-width: 992px) {
   .sidebar {
     width: 320px;
@@ -410,7 +768,6 @@
     overflow: hidden;
   }
 
-
   .sidebar {
     width: 100%;
 
@@ -428,10 +785,9 @@
     display: none;
   }
 
-   .mobile_hamburger {
+  .mobile_hamburger {
     display: block;
   }
-
 
   .logo {
     font-size: 22px;
@@ -464,7 +820,6 @@
     font-size: 12px;
   }
 
-
   .chat-section {
     display: none;
 
@@ -481,7 +836,6 @@
     flex-direction: column;
   }
 
-
   .chat-header {
     padding: 10px 12px;
   }
@@ -491,7 +845,6 @@
 
     font-size: 12px;
   }
-
 
   .mobile-back-btn {
     display: flex;
@@ -507,7 +860,6 @@
 
     cursor: pointer;
   }
-
 
   .messages {
     flex: 1;
@@ -547,7 +899,6 @@
     margin: 10px auto;
   }
 
-
   .message-input-container {
     padding: 10px;
 
@@ -575,7 +926,6 @@
 
     font-size: 22px;
   }
-
 
   .profile-container {
     padding: 15px;
