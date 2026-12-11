@@ -220,6 +220,7 @@ export function Chat() {
   useEffect(() => {
     scrollToBottom();
   }, [messageHistory]);
+  const login_user_id = localStorage.getItem("user_id");
   return (
     <>
       <Toaster />
@@ -268,7 +269,12 @@ export function Chat() {
                         )}
 
                         <div
-                          className={`message ${selectedUser.user_id === mes.sender_id ? "received" : "sent"}`}
+                          // className={`message ${selectedUser.user_id === mes.sender_id ? "received" : "sent"}`}
+                          className={`message ${
+                            String(login_user_id) === String(mes.sender_id)
+                              ? "sent"
+                              : "received"
+                          }`}
                         >
                           <div className="message-text">{mes.message}</div>
 
@@ -282,7 +288,16 @@ export function Chat() {
                               },
                             )}
                             {/* Only my sent messages */}
-                            {selectedUser.user_id !== mes.sender_id && (
+                            {/* {selectedUser.user_id !== mes.sender_id && (
+                              <span
+                                className={`message-tick ${
+                                  mes.is_read ? "read" : "unread"
+                                }`}
+                              >
+                                ✓✓
+                              </span>
+                            )} */}
+                            {login_user_id === mes.sender_id && (
                               <span
                                 className={`message-tick ${
                                   mes.is_read ? "read" : "unread"

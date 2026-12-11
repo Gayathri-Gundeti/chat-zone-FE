@@ -136,39 +136,43 @@ export function Sidebar({
 
         {activeTab === "private" && (
           <>
-            <div className="user-list">
-              {filteredPreviousChatList.length > 0 ? (
-                filteredPreviousChatList.map((user) => (
-                  <div
-                    key={user.id}
-                    className={`user ${
-                      selectedUser?.user_id === user.user_id
-                        ? "active-user"
-                        : ""
-                    }`}
-                    onClick={() => handleSelectUser(user)}
-                  >
-                    <div className="avatar">
-                      {user.name?.charAt(0).toUpperCase()}
-                    </div>
-
-                    <div className="user-info">
-                      <div className="user-name">{user.name}</div>
-
-                      <div className="last-message">
-                        {user.last_message || "No messages yet"}
+            {loading ? (
+              <div className="text-center p-3">Loading...</div>
+            ) : (
+              <div className="user-list">
+                {filteredPreviousChatList.length > 0 ? (
+                  filteredPreviousChatList.map((user) => (
+                    <div
+                      key={user.id}
+                      className={`user ${
+                        selectedUser?.user_id === user.user_id
+                          ? "active-user"
+                          : ""
+                      }`}
+                      onClick={() => handleSelectUser(user)}
+                    >
+                      <div className="avatar">
+                        {user.name?.charAt(0).toUpperCase()}
                       </div>
-                    </div>
 
-                    {user.unread_count > 0 && (
-                      <div className="unread-count">{user.unread_count}</div>
-                    )}
-                  </div>
-                ))
-              ) : (
-                <div>Data Not Available</div>
-              )}
-            </div>
+                      <div className="user-info">
+                        <div className="user-name">{user.name}</div>
+
+                        <div className="last-message">
+                          {user.last_message || "No messages yet"}
+                        </div>
+                      </div>
+
+                      {user.unread_count > 0 && (
+                        <div className="unread-count">{user.unread_count}</div>
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <div>Data Not Available</div>
+                )}
+              </div>
+            )}
 
             <div className="add-icon" onClick={handleNewChat}>
               <MdOutlinePersonAddAlt />
@@ -177,39 +181,43 @@ export function Sidebar({
         )}
         {activeTab === "group" && (
           <>
-            <div className="user-list">
-              {filteredPreviousChatList.length > 0 ? (
-                filteredPreviousChatList.map((user) => (
-                  <div
-                    key={user.conversation_id}
-                    className={`user ${
-                      selectedUser?.conversation_id === user.conversation_id
-                        ? "active-user"
-                        : ""
-                    }`}
-                    onClick={() => handleSelectUser(user)}
-                  >
-                    <div className="avatar">
-                      {user.group_name?.charAt(0).toUpperCase()}
-                    </div>
-
-                    <div className="user-info">
-                      <div className="user-name">{user.group_name}</div>
-
-                      <div className="last-message">
-                        {user.last_message || "No messages yet"}
+            {loading ? (
+              <div className="text-center p-3">Loading...</div>
+            ) : (
+              <div className="user-list">
+                {filteredPreviousChatList.length > 0 ? (
+                  filteredPreviousChatList.map((user) => (
+                    <div
+                      key={user.conversation_id}
+                      className={`user ${
+                        selectedUser?.conversation_id === user.conversation_id
+                          ? "active-user"
+                          : ""
+                      }`}
+                      onClick={() => handleSelectUser(user)}
+                    >
+                      <div className="avatar">
+                        {user.group_name?.charAt(0).toUpperCase()}
                       </div>
-                    </div>
 
-                    {user.unread_count > 0 && (
-                      <div className="unread-count">{user.unread_count}</div>
-                    )}
-                  </div>
-                ))
-              ) : (
-                <div>Data Not Available</div>
-              )}
-            </div>
+                      <div className="user-info">
+                        <div className="user-name">{user.group_name}</div>
+
+                        <div className="last-message">
+                          {user.last_message || "No messages yet"}
+                        </div>
+                      </div>
+
+                      {user.unread_count > 0 && (
+                        <div className="unread-count">{user.unread_count}</div>
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <div>Data Not Available</div>
+                )}
+              </div>
+            )}
           </>
         )}
       </div>
